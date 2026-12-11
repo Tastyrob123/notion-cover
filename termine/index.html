@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Termine · Tasty Studios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@500;700&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F213B;--nacht:#111421;--creme:#EBDBCE;--papier:#F5EEE6;--gold:#C7B489;--taupe:#9E947F;--rot:#FF3132;--gruen:#5E8C6A;--gruen-hell:#DDE8DC;--rot-hell:#F6DCD6}
+*{box-sizing:border-box;margin:0}
+body{background:var(--nacht);color:var(--papier);font-family:'Instrument Sans',sans-serif;min-height:100vh;padding:56px 24px 80px}
+.wrap{max-width:1120px;margin:0 auto}
+.kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(199,180,137,.35);padding-bottom:28px;margin-bottom:40px;gap:24px;flex-wrap:wrap}
+.marke{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{font-family:'Antonio',sans-serif;font-weight:700;font-size:clamp(56px,9vw,112px);line-height:.92;text-transform:uppercase;color:var(--creme);margin-top:14px}
+.satz{font-size:19px;line-height:1.55;color:var(--creme);max-width:520px;opacity:.9}
+.legende{display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;color:var(--taupe)}
+.legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+.raster{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
+.monat{background:var(--papier);color:var(--navy);border-radius:18px;padding:28px}
+.monat+.monat{margin-top:28px}
+.monat h2{font-family:'Antonio',sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:18px}
+.woche{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.wt{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-align:center;padding-bottom:6px}
+.tag{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:9px 10px;font-family:'DM Mono',monospace;font-size:12px;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.tag b{font-family:'Antonio',sans-serif;font-size:24px;font-weight:500}
+.tag.leer{background:transparent}
+.tag.aus{background:transparent;color:rgba(31,33,59,.25)}
+.tag.nein{background:var(--rot-hell);color:#B4231F}
+.tag.nein span{font-size:10px;opacity:.8}
+.tag.ja{background:var(--gruen-hell);color:#2F5A3B;cursor:pointer;border-color:rgba(94,140,106,.35)}
+.tag.ja:hover{transform:translateY(-2px);border-color:var(--gruen)}
+.tag.ja.an{background:var(--gruen);color:var(--papier)}
+.tag.ja.gewaehlt::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);align-self:flex-end;margin-top:-14px}
+.seite{position:sticky;top:24px;align-self:start}
+.tafel{background:var(--navy);border:1px solid rgba(199,180,137,.3);border-radius:18px;padding:28px}
+.tafel h3{font-family:'Antonio',sans-serif;font-size:28px;text-transform:uppercase;color:var(--creme);margin-bottom:6px}
+.klein{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--taupe);line-height:1.6}
+.zeiten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
+.zeit{font-family:'DM Mono',monospace;font-size:13px;padding:11px 0;border-radius:10px;text-align:center;border:1px solid rgba(235,219,206,.25);background:transparent;color:var(--creme);cursor:pointer;transition:all .15s}
+.zeit:hover{border-color:var(--gold);color:var(--gold)}
+.zeit.an{background:var(--gold);color:var(--nacht);border-color:var(--gold)}
+.auswahl{margin-top:24px;border-top:1px solid rgba(199,180,137,.25);padding-top:20px}
+.auswahl li{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(235,219,206,.1);font-size:15px;color:var(--creme)}
+.auswahl ul{padding:0}
+.weg{background:none;border:0;color:var(--taupe);cursor:pointer;font-size:18px}
+.knopf{display:block;width:100%;margin-top:14px;padding:15px;border-radius:999px;border:0;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;text-decoration:none;text-align:center}
+.knopf.voll{background:var(--gold);color:var(--nacht)}
+.knopf.rand{background:transparent;color:var(--creme);border:1px solid rgba(235,219,206,.35)}
+.knopf[aria-disabled=true]{opacity:.35;pointer-events:none}
+@media(max-width:860px){.raster{grid-template-columns:1fr}.seite{position:static}.monat{padding:18px}.woche{gap:5px}.tag{padding:5px 6px;border-radius:9px}.tag b{font-size:18px}.tag span{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kopf">
+    <div><div class="marke">Tasty Studios · Robert &amp; Anna</div><h1>Unsere<br>Calls</h1></div>
+    <p class="satz">Grün sind die Tage, an denen ich Zeit habe. Tipp einen Tag an, wähl ab wann es dir passt, und schick mir deine Termine.</p>
+  </div>
+  <div class="legende"><span><i style="background:var(--gruen)"></i>Robert hat Zeit</span><span><i style="background:var(--rot)"></i>Robert nicht erreichbar</span><span><i style="background:var(--gold)"></i>deine Wahl</span></div>
+  <div class="raster">
+    <div id="monate"></div>
+    <div class="seite"><div class="tafel">
+      <h3 id="tTitel">Tag wählen</h3>
+      <p class="klein" id="tInfo">Tipp links auf einen grünen Tag.</p>
+      <div class="zeiten" id="zeiten"></div>
+      <div class="auswahl"><div class="klein">Deine Termine</div><ul id="liste"><li class="klein" style="border:0">Noch keiner gewählt.</li></ul>
+        <a class="knopf voll" id="wa" aria-disabled="true" target="_blank" rel="noopener">Per WhatsApp schicken</a>
+        <a class="knopf rand" id="mail" aria-disabled="true">Per Mail schicken</a>
+      </div>
+    </div></div>
+  </div>
+</div>
+<script>
+// Zeiten in Roberts Ortszeit (bis 21.12. Thailand, ab 22.12. Deutschland). Ende = spätester Beginn + 1 Std.
+const FREI={
+ '2026-12-14':[16,22,'Thailand · bei dir 9–15 Uhr'],'2026-12-15':[16,22,'Thailand · bei dir 9–15 Uhr'],
+ '2026-12-16':[16,22,'Thailand · bei dir 9–15 Uhr'],'2026-12-17':[16,22,'Thailand · bei dir 9–15 Uhr'],
+ '2026-12-22':[9,17,'deutsche Zeit'],'2026-12-23':[9,14,'deutsche Zeit'],
+ '2026-12-25':[9,20,'ganztägig · deutsche Zeit'],'2026-12-26':[9,20,'ganztägig · deutsche Zeit'],
+ '2026-12-31':[9,18,'deutsche Zeit'],'2027-01-01':[12,17,'deutsche Zeit'],'2027-01-02':[9,13,'deutsche Zeit'],
+ '2027-01-04':[9,17,'deutsche Zeit'],'2027-01-05':[9,13,'deutsche Zeit'],
+ '2027-01-10':[9,20,'ab hier voll erreichbar']};
+const REISE={'2027-01-07':'Flug','2027-01-08':'Flug','2027-01-09':'Landung'};
+const START=new Date(2026,11,14),ENDE=new Date(2027,0,10);
+const WT=['Mo','Di','Mi','Do','Fr','Sa','So'],MON=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const lang=d=>d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+let wahl=[],aktiv=null;
+function bauen(){const box=document.getElementById('monate');box.innerHTML='';
+ for(const [j,m] of [[2026,11],[2027,0]]){const sec=document.createElement('div');sec.className='monat';sec.innerHTML='<h2>'+MON[m]+' '+j+'</h2>';
+  const w=document.createElement('div');w.className='woche';WT.forEach(t=>w.insertAdjacentHTML('beforeend','<div class="wt">'+t+'</div>'));
+  const erster=new Date(j,m,1),off=(erster.getDay()+6)%7;for(let i=0;i<off;i++)w.insertAdjacentHTML('beforeend','<div class="tag leer"></div>');
+  const n=new Date(j,m+1,0).getDate();
+  for(let t=1;t<=n;t++){const d=new Date(j,m,t),k=key(d),el=document.createElement('div');el.innerHTML='<b>'+t+'</b>';
+   if(d<START||d>ENDE){el.className='tag aus'}
+   else if(FREI[k]){el.className='tag ja'+(aktiv===k?' an':'')+(wahl.some(x=>x.k===k)?' gewaehlt':'');el.insertAdjacentHTML('beforeend','<span>'+FREI[k][0]+'–'+FREI[k][1]+'</span>');el.onclick=()=>{aktiv=k;bauen();zeiten()}}
+   else{el.className='tag nein';el.insertAdjacentHTML('beforeend','<span>'+(REISE[k]||'belegt')+'</span>')}
+   w.appendChild(el)}
+  sec.appendChild(w);box.appendChild(sec)}}
+function zeiten(){const [a,b,info]=FREI[aktiv],d=new Date(aktiv+'T12:00');
+ document.getElementById('tTitel').textContent=lang(d);document.getElementById('tInfo').textContent='Ab wann passt es dir? Uhrzeiten '+info+'.';
+ const z=document.getElementById('zeiten');z.innerHTML='';
+ for(let h=a;h<b;h+=.5){const s=Math.floor(h)+':'+(h%1?'30':'00'),btn=document.createElement('button');btn.className='zeit'+(wahl.some(x=>x.k===aktiv&&x.s===s)?' an':'');btn.textContent=s;
+  btn.onclick=()=>{const i=wahl.findIndex(x=>x.k===aktiv&&x.s===s);i>=0?wahl.splice(i,1):wahl.push({k:aktiv,s});wahl.sort((x,y)=>(x.k+x.s.padStart(5,'0')).localeCompare(y.k+y.s.padStart(5,'0')));zeiten();liste();bauen()};z.appendChild(btn)}}
+function liste(){const ul=document.getElementById('liste');
+ if(!wahl.length){ul.innerHTML='<li class="klein" style="border:0">Noch keiner gewählt.</li>'}
+ else{ul.innerHTML='';wahl.forEach((x,i)=>{const li=document.createElement('li');li.innerHTML='<span>'+lang(new Date(x.k+'T12:00'))+' · ab '+x.s+' Uhr <span class="klein">('+FREI[x.k][2]+')</span></span>';const r=document.createElement('button');r.className='weg';r.textContent='×';r.onclick=()=>{wahl.splice(i,1);liste();bauen();aktiv&&zeiten()};li.appendChild(r);ul.appendChild(li)})}
+ const text='Hallo Robert, diese Termine passen mir:\n'+wahl.map(x=>'· '+lang(new Date(x.k+'T12:00'))+', ab '+x.s+' Uhr ('+FREI[x.k][2]+')').join('\n');
+ const wa=document.getElementById('wa'),m=document.getElementById('mail');
+ wa.href='https://wa.me/491737230530?text='+encodeURIComponent(text);m.href='mailto:robert@tasty-studios.de?subject='+encodeURIComponent('Unsere Calls')+'&body='+encodeURIComponent(text);
+ wa.setAttribute('aria-disabled',!wahl.length);m.setAttribute('aria-disabled',!wahl.length)}
+bauen();
+</script>
+</body>
+</html>
