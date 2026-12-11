@@ -13,23 +13,23 @@
 body{background:var(--nacht);color:var(--papier);font-family:'Instrument Sans',sans-serif;min-height:100vh;padding:56px 24px 80px}
 .wrap{max-width:1120px;margin:0 auto}
 .kopf{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(199,180,137,.35);padding-bottom:28px;margin-bottom:40px;gap:24px;flex-wrap:wrap}
-.marke{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.marke{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
 h1{font-family:'Antonio',sans-serif;font-weight:700;font-size:clamp(56px,9vw,112px);line-height:.92;text-transform:uppercase;color:var(--creme);margin-top:14px}
 .satz{font-size:19px;line-height:1.55;color:var(--creme);max-width:520px;opacity:.9}
-.legende{display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;color:var(--taupe)}
+.legende{display:flex;gap:22px;font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;color:var(--taupe)}
 .legende i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px}
 .raster{display:grid;grid-template-columns:1.6fr 1fr;gap:28px}
 .monat{background:var(--papier);color:var(--navy);border-radius:18px;padding:28px}
 .monat+.monat{margin-top:28px}
 .monat h2{font-family:'Antonio',sans-serif;font-size:34px;text-transform:uppercase;letter-spacing:.02em;margin-bottom:18px}
 .woche{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-.wt{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-align:center;padding-bottom:6px}
-.tag{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:9px 10px;font-family:'DM Mono',monospace;font-size:12px;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
+.wt{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe);text-align:center;padding-bottom:6px}
+.tag{aspect-ratio:1/1;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:9px 10px;font-family:'DM Mono',monospace;font-size:13px;border:1px solid transparent;transition:transform .2s,box-shadow .2s}
 .tag b{font-family:'Antonio',sans-serif;font-size:24px;font-weight:500}
 .tag.leer{background:transparent}
 .tag.aus{background:transparent;color:rgba(31,33,59,.25)}
 .tag.nein{background:var(--rot-hell);color:#B4231F}
-.tag.nein span{font-size:10px;opacity:.8}
+.tag.nein span{font-size:13px;opacity:.8}
 .tag.ja{background:var(--gruen-hell);color:#2F5A3B;cursor:pointer;border-color:rgba(94,140,106,.35)}
 .tag.ja:hover{transform:translateY(-2px);border-color:var(--gruen)}
 .tag.ja.an{background:var(--gruen);color:var(--papier)}
@@ -37,7 +37,7 @@ h1{font-family:'Antonio',sans-serif;font-weight:700;font-size:clamp(56px,9vw,112
 .seite{position:sticky;top:24px;align-self:start}
 .tafel{background:var(--navy);border:1px solid rgba(199,180,137,.3);border-radius:18px;padding:28px}
 .tafel h3{font-family:'Antonio',sans-serif;font-size:28px;text-transform:uppercase;color:var(--creme);margin-bottom:6px}
-.klein{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.06em;color:var(--taupe);line-height:1.6}
+.klein{font-family:'DM Mono',monospace;font-size:13px;letter-spacing:.06em;color:var(--taupe);line-height:1.6}
 .zeiten{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:20px 0}
 .zeit{font-family:'DM Mono',monospace;font-size:13px;padding:11px 0;border-radius:10px;text-align:center;border:1px solid rgba(235,219,206,.25);background:transparent;color:var(--creme);cursor:pointer;transition:all .15s}
 .zeit:hover{border-color:var(--gold);color:var(--gold)}
@@ -50,6 +50,7 @@ h1{font-family:'Antonio',sans-serif;font-weight:700;font-size:clamp(56px,9vw,112
 .knopf.voll{background:var(--gold);color:var(--nacht)}
 .knopf.rand{background:transparent;color:var(--creme);border:1px solid rgba(235,219,206,.35)}
 .knopf[aria-disabled=true]{opacity:.35;pointer-events:none}
+.auf{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.auf.da{opacity:1;transform:none}
 @media(max-width:860px){.raster{grid-template-columns:1fr}.seite{position:static}.monat{padding:18px}.woche{gap:5px}.tag{padding:5px 6px;border-radius:9px}.tag b{font-size:18px}.tag span{display:none}}
 </style>
 </head>
@@ -113,6 +114,8 @@ function liste(){const ul=document.getElementById('liste');
  wa.href='https://wa.me/491737230530?text='+encodeURIComponent(text);m.href='mailto:robert@tasty-studios.de?subject='+encodeURIComponent('Unsere Calls')+'&body='+encodeURIComponent(text);
  wa.setAttribute('aria-disabled',!wahl.length);m.setAttribute('aria-disabled',!wahl.length)}
 bauen();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('da');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.monat,.tafel').forEach(el=>{if(el.getBoundingClientRect().top>innerHeight){el.classList.add('auf');io.observe(el)}});
 </script>
 </body>
 </html>
